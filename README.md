@@ -1,6 +1,6 @@
 # Save Encryption Toolkit
 
-Encryption-ready save utilities for Unity 6 that separate AES encryption, HMAC integrity checks, atomic file persistence, and backup recovery from your save schemas.
+Encryption-ready save utilities for Unity that separate AES encryption, HMAC integrity checks, atomic file persistence, and backup recovery from your save schemas.
 
 ## Features
 
