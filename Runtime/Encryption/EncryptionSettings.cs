@@ -1,6 +1,6 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-namespace SaveEncryptionToolkit.Encryption
+namespace Haru.SecureSave.Encryption
 {
     /// <summary>
     /// ScriptableObject asset that stores obfuscated AES key and IV values for editor setup and runtime initialization.

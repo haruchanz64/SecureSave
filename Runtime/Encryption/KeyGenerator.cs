@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Security.Cryptography;
 
-namespace SaveEncryptionToolkit.Encryption
+namespace Haru.SecureSave.Encryption
 {
     /// <summary>
     /// Generates cryptographically random AES key and IV pairs via <see cref="Aes.Create()"/>.

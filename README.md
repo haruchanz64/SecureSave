@@ -1,4 +1,4 @@
-# Save Encryption Toolkit
+# Haru.SecureSave
 
 Encryption-ready save utilities for Unity that separate AES encryption, HMAC integrity checks, atomic file persistence, and backup recovery from your save schemas.
 
@@ -24,7 +24,7 @@ Encryption-ready save utilities for Unity that separate AES encryption, HMAC int
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/SaveEncryptionToolkit.git
+https://github.com/haruchanz64/Haru.SecureSave.git
 ```
 
 ### Local package
@@ -34,15 +34,15 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.saveencryptiontoolkit": "file:../Plugins/SaveEncryptionToolkit"
+    "com.haruchanz64.securesave": "file:../Plugins/Haru.SecureSave"
   }
 }
 ```
 
 ## Quick start
 
-1. Create a settings asset via **Assets > Create > Save Encryption Toolkit > Encryption Settings**.
-2. Select the asset in the Project window and click **Generate & Apply Secure Save Keys** in the Inspector. This generates a 256-bit AES key and 128-bit IV, stores them obfuscated in the asset, and emits `ProductionKeyStore.cs` under `Assets/SaveEncryptionToolkit/Runtime` (or `<toolkitRoot>/Runtime` when the toolkit is installed directly under `Assets/`).
+1. Create a settings asset via **Assets > Create > Haru.SecureSave > Encryption Settings**.
+2. Select the asset in the Project window and click **Generate & Apply Secure Save Keys** in the Inspector. This generates a 256-bit AES key and 128-bit IV, stores them obfuscated in the asset, and emits `ProductionKeyStore.cs` under `Assets/Haru.SecureSave/Runtime` (or `<toolkitRoot>/Runtime` when the toolkit is installed directly under `Assets/`).
 3. Click **Verify Keys (Round-Trip Test)** in the Inspector to confirm the key pair passes an authenticated AES + HMAC-SHA256 round-trip probe.
 4. During runtime startup, initialize `EncryptionUtility` with `ProductionKeyStore.GetDecryptedKey()` and `ProductionKeyStore.GetDecryptedIv()` before calling `EncryptedSaveStore` or `EncryptionUtility` encryption methods.
 5. Keep `EncryptionSettings.asset` out of public repositories and player builds; ship `ProductionKeyStore.cs` in builds instead.
@@ -69,7 +69,7 @@ Add the package path to `Packages/manifest.json`:
 
 ### Key obfuscation and `ProductionKeyStore`
 
-`KeyObfuscator.Encode` appends a random alphanumeric salt (12 characters by default), Base64-encodes the combined UTF-8 string, and stores it as `salt::base64`. `KeyObfuscator.Decode` splits on `::` and verifies that the decoded string ends with the prefix salt, throwing on malformed delimiters or modified salts. `EncryptionSettingsEditor` writes these obfuscated literals into a generated `SaveEncryptionToolkit.Runtime.ProductionKeyStore` static class so runtime builds do not need to bundle `EncryptionSettings.asset`.
+`KeyObfuscator.Encode` appends a random alphanumeric salt (12 characters by default), Base64-encodes the combined UTF-8 string, and stores it as `salt::base64`. `KeyObfuscator.Decode` splits on `::` and verifies that the decoded string ends with the prefix salt, throwing on malformed delimiters or modified salts. `EncryptionSettingsEditor` writes these obfuscated literals into a generated `Haru.SecureSave.Runtime.ProductionKeyStore` static class so runtime builds do not need to bundle `EncryptionSettings.asset`.
 
 ## Code examples
 
@@ -80,10 +80,10 @@ Initialize `EncryptionUtility` once on startup using the generated `ProductionKe
 ```csharp
 using System;
 using System.IO;
-using SaveEncryptionToolkit.Encryption;
-using SaveEncryptionToolkit.Handlers;
-using SaveEncryptionToolkit.Runtime;
-using SaveEncryptionToolkit.Storage;
+using Haru.SecureSave.Encryption;
+using Haru.SecureSave.Handlers;
+using Haru.SecureSave.Runtime;
+using Haru.SecureSave.Storage;
 using UnityEngine;
 
 [Serializable]
@@ -127,8 +127,8 @@ Implement `ISaveHandler` to plug in another serializer (for example, `Newtonsoft
 
 ```csharp
 using System;
-using SaveEncryptionToolkit.Handlers;
-using SaveEncryptionToolkit.Storage;
+using Haru.SecureSave.Handlers;
+using Haru.SecureSave.Storage;
 
 public sealed class CustomJsonSaveHandler : ISaveHandler
 {
@@ -170,7 +170,7 @@ Use `EncryptionUtility.EncryptBytes` and `EncryptionUtility.DecryptBytes` when s
 ```csharp
 using System.IO;
 using System.Security.Cryptography;
-using SaveEncryptionToolkit.Encryption;
+using Haru.SecureSave.Encryption;
 using UnityEngine;
 
 public static class BinaryBlobSaver
@@ -206,21 +206,21 @@ public static class BinaryBlobSaver
 
 | Type | Namespace | Purpose | Built-in implementation |
 | :--- | :--- | :--- | :--- |
-| `ISaveHandler` | `SaveEncryptionToolkit.Handlers` | Converts save objects to and from strings around encryption | `JsonSaveHandler`, `BinarySaveHandler` |
-| `EncryptedSaveStore` | `SaveEncryptionToolkit.Storage` | High-level file persistence with `.tmp` staging and `.bak` recovery | `EncryptedSaveStore` |
-| `EncryptionUtility` | `SaveEncryptionToolkit.Encryption` | Static AES-CBC + HMAC-SHA256 (`SET1`) and legacy static-IV encryption API | `EncryptionUtility` |
-| `EncryptionSettings` | `SaveEncryptionToolkit.Encryption` | ScriptableObject holding obfuscated key and IV strings for editor setup | `EncryptionSettings` |
-| `KeyGenerator` | `SaveEncryptionToolkit.Encryption` | Generates random 256-bit AES keys and 128-bit IVs as Base64 strings | `KeyGenerator` |
-| `KeyObfuscator` | `SaveEncryptionToolkit.Encryption` | Salted Base64 obfuscation (`salt::base64`) with salt-suffix tamper check | `KeyObfuscator` |
-| `ProductionKeyStore` | `SaveEncryptionToolkit.Runtime` | Generated static class embedding obfuscated key and IV for builds | Generated by `EncryptionSettingsEditor` |
-| `EncryptionSettingsEditor` | `SaveEncryptionToolkit.Editor` | Custom Inspector for key generation, `ProductionKeyStore.cs` emission, and round-trip testing | `EncryptionSettingsEditor` |
-| `EncryptionFixer` | `SaveEncryptionToolkit.Editor` | Menu utility that re-encodes unencoded `EncryptionSettings` assets | `EncryptionFixer` |
+| `ISaveHandler` | `Haru.SecureSave.Handlers` | Converts save objects to and from strings around encryption | `JsonSaveHandler`, `BinarySaveHandler` |
+| `EncryptedSaveStore` | `Haru.SecureSave.Storage` | High-level file persistence with `.tmp` staging and `.bak` recovery | `EncryptedSaveStore` |
+| `EncryptionUtility` | `Haru.SecureSave.Encryption` | Static AES-CBC + HMAC-SHA256 (`SET1`) and legacy static-IV encryption API | `EncryptionUtility` |
+| `EncryptionSettings` | `Haru.SecureSave.Encryption` | ScriptableObject holding obfuscated key and IV strings for editor setup | `EncryptionSettings` |
+| `KeyGenerator` | `Haru.SecureSave.Encryption` | Generates random 256-bit AES keys and 128-bit IVs as Base64 strings | `KeyGenerator` |
+| `KeyObfuscator` | `Haru.SecureSave.Encryption` | Salted Base64 obfuscation (`salt::base64`) with salt-suffix tamper check | `KeyObfuscator` |
+| `ProductionKeyStore` | `Haru.SecureSave.Runtime` | Generated static class embedding obfuscated key and IV for builds | Generated by `EncryptionSettingsEditor` |
+| `EncryptionSettingsEditor` | `Haru.SecureSave.Editor` | Custom Inspector for key generation, `ProductionKeyStore.cs` emission, and round-trip testing | `EncryptionSettingsEditor` |
+| `EncryptionFixer` | `Haru.SecureSave.Editor` | Menu utility that re-encodes unencoded `EncryptionSettings` assets | `EncryptionFixer` |
 
 ## Included samples
 
 Import **Encrypted Save Manager Sample** (`Samples~/EncryptedSaveManager`) from the Package Manager **Samples** tab:
 
-- `SampleEncryptedSaveManager` (with `SamplePlayerSaveData` in `SaveEncryptionToolkit.Samples`): example `MonoBehaviour` wiring an `EncryptionSettings` asset, `EncryptionUtility`, and `JsonSaveHandler` to write and read `player_save.enc` under `Application.persistentDataPath` using Inspector context menu actions (`Save Encrypted Data` and `Load Encrypted Data`). Note that this minimal sample calls legacy `EncryptionUtility.Encrypt` / `Decrypt`; use `EncryptedSaveStore` or `EncryptAuthenticated` / `DecryptAuthenticated` for new production saves.
+- `SampleEncryptedSaveManager` (with `SamplePlayerSaveData` in `Haru.SecureSave.Samples`): example `MonoBehaviour` wiring an `EncryptionSettings` asset, `EncryptionUtility`, and `JsonSaveHandler` to write and read `player_save.enc` under `Application.persistentDataPath` using Inspector context menu actions (`Save Encrypted Data` and `Load Encrypted Data`). Note that this minimal sample calls legacy `EncryptionUtility.Encrypt` / `Decrypt`; use `EncryptedSaveStore` or `EncryptAuthenticated` / `DecryptAuthenticated` for new production saves.
 
 ## Testing
 
@@ -231,9 +231,9 @@ The package includes EditMode NUnit tests under `Tests/Editor/` runnable from **
 
 ## Troubleshooting and limitations
 
-- **Unencoded or legacy `EncryptionSettings` assets:** Run **Tools > HaruChanZ64 > Assets > Save Encryption Toolkit > Fix Unencoded Encryption Settings** to scan all `EncryptionSettings` assets in the project and re-encode any non-empty key or IV values that fail `KeyObfuscator.IsEncoded`.
+- **Unencoded or legacy `EncryptionSettings` assets:** Run **Tools > Haru > Assets > Haru.SecureSave > Fix Unencoded Encryption Settings** to scan all `EncryptionSettings` assets in the project and re-encode any non-empty key or IV values that fail `KeyObfuscator.IsEncoded`.
 - **`InvalidOperationException: EncryptionUtility is not initialized`:** `EncryptionUtility` clears static key buffers on every domain reload (`RuntimeInitializeLoadType.SubsystemRegistration`) and when `Reset()` is called. Always call `EncryptionUtility.Initialize(...)` during game startup before saving or loading.
-- **`ProductionKeyStore.cs` output path in UPM installs:** Because `Packages/` is read-only for UPM packages, `EncryptionSettingsEditor` writes `ProductionKeyStore.cs` to `Assets/SaveEncryptionToolkit/Runtime` unless the toolkit itself is placed under `Assets/`.
+- **`ProductionKeyStore.cs` output path in UPM installs:** Because `Packages/` is read-only for UPM packages, `EncryptionSettingsEditor` writes `ProductionKeyStore.cs` to `Assets/Haru.SecureSave/Runtime` unless the toolkit itself is placed under `Assets/`.
 - **Client-side obfuscation is not cryptographic secrecy:** `KeyObfuscator` and `ProductionKeyStore` keep raw Base64 keys out of plain text and deter casual save editing, but any key embedded in a shipped client binary can be extracted through reverse engineering. Do not rely on client-side encryption for server-authoritative anti-cheat or sensitive secrets.
 - **`JsonSaveHandler` serialization rules:** Backed by Unity `JsonUtility`, which requires `[Serializable]` classes or structs with Unity-serializable fields. Top-level dictionaries, polymorphic lists, or properties without backing fields require a custom `ISaveHandler`.
 - **`BinarySaveHandler` deprecation:** Uses `BinaryFormatter`, which is obsolete in modern .NET (`SYSLIB0011`) and unsafe on untrusted input. Use it only when migrating legacy saves; prefer `JsonSaveHandler` or a custom `ISaveHandler` for new projects.

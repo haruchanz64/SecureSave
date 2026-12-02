@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.IO;
-using SaveEncryptionToolkit.Encryption;
+using Haru.SecureSave.Encryption;
 using UnityEditor;
 using UnityEngine;
 
-namespace SaveEncryptionToolkit.Editor
+namespace Haru.SecureSave.Editor
 {
     /// <summary>
     /// Custom Inspector for <see cref="EncryptionSettings"/> providing key generation, <c>ProductionKeyStore.cs</c> emission, validation status, and authenticated round-trip verification.
@@ -14,7 +14,7 @@ namespace SaveEncryptionToolkit.Editor
     {
         private GUIStyle _titleStyle;
         // Key for EditorPrefs to persist dialog state across recompiles
-        private const string ShowDialogPrefKey = "SaveEncryptionToolkit.ShowKeyGenDialog";
+        private const string ShowDialogPrefKey = "Haru.SecureSave.ShowKeyGenDialog";
 
         /// <summary>
         /// Lazily initializes custom Inspector label styles.
@@ -127,9 +127,9 @@ namespace SaveEncryptionToolkit.Editor
             if (!Directory.Exists(directory))
                 Directory.CreateDirectory(directory);
 
-            var classContent = $@"using SaveEncryptionToolkit.Encryption;
+            var classContent = $@"using Haru.SecureSave.Encryption;
 
-namespace SaveEncryptionToolkit.Runtime
+namespace Haru.SecureSave.Runtime
 {{
     public static class ProductionKeyStore
     {{

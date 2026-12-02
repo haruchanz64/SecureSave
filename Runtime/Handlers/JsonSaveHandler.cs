@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using UnityEngine;
 
-namespace SaveEncryptionToolkit.Handlers
+namespace Haru.SecureSave.Handlers
 {
     /// <summary>
     /// Default <see cref="ISaveHandler"/> implementation backed by Unity's <see cref="JsonUtility"/>.

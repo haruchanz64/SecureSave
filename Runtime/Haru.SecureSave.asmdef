@@ -1,6 +1,6 @@
 {
-    "name": "SaveEncryptionToolkit",
-    "rootNamespace": "SaveEncryptionToolkit",
+    "name": "Haru.SecureSave",
+    "rootNamespace": "Haru.SecureSave",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

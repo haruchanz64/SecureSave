@@ -1,8 +1,8 @@
 {
-    "name": "SaveEncryptionToolkit.Editor",
-    "rootNamespace": "SaveEncryptionToolkit.Editor",
+    "name": "Haru.SecureSave.Editor",
+    "rootNamespace": "Haru.SecureSave.Editor",
     "references": [
-        "SaveEncryptionToolkit"
+        "Haru.SecureSave"
     ],
     "includePlatforms": [
         "Editor"

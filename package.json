@@ -1,8 +1,8 @@
 {
-  "name": "com.haruchanz64.saveencryptiontoolkit",
+  "name": "com.haruchanz64.securesave",
   "version": "1.1.1",
-  "displayName": "Save Encryption Toolkit",
-  "description": "Encryption-ready Unity save toolkit with authenticated AES + HMAC-SHA256 envelopes, atomic backup storage, obfuscated embedded keys, and pluggable serialization handlers.",
+  "displayName": "Haru SecureSave",
+  "description": "Unity save storage library providing authenticated AES-CBC + HMAC-SHA256 envelopes, atomic writes with .bak fallback recovery, obfuscated keys, and pluggable serializers.",
   "unity": "6000.0",
   "keywords": [
     "save",
@@ -18,13 +18,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/haruchanz64/SaveEncryptionToolkit.git"
+    "url": "https://github.com/haruchanz64/Haru.SecureSave.git"
   },
   "license": "MIT",
   "samples": [
     {
-      "displayName": "Encrypted Save Manager Sample",
-      "description": "Example MonoBehaviour wiring EncryptionSettings, EncryptionUtility, and JsonSaveHandler to disk.",
+      "displayName": "Haru SecureSave",
+      "description": "Unity save storage library providing authenticated AES-CBC + HMAC-SHA256 envelopes, atomic writes with .bak fallback recovery, obfuscated keys, and pluggable serializers.",
       "path": "Samples~/EncryptedSaveManager"
     }
   ]

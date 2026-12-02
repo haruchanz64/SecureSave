@@ -1,8 +1,8 @@
 using System;
 using NUnit.Framework;
-using SaveEncryptionToolkit.Encryption;
+using Haru.SecureSave.Encryption;
 
-namespace SaveEncryptionToolkit.Tests
+namespace Haru.SecureSave.Tests
 {
     public sealed class KeyObfuscatorAndGeneratorTests
     {
