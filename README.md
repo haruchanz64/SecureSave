@@ -41,7 +41,7 @@ Add the package path to `Packages/manifest.json`:
 
 ## Quick start
 
-1. Create a settings asset via **Assets > Create > Haru.SecureSave > Encryption Settings**.
+1. Create a settings asset via **Assets > Create > SecureSave > Encryption Settings**.
 2. Select the asset in the Project window and click **Generate & Apply Secure Save Keys** in the Inspector. This generates a 256-bit AES key and 128-bit IV, stores them obfuscated in the asset, and emits `ProductionKeyStore.cs` under `Assets/Haru.SecureSave/Runtime` (or `<toolkitRoot>/Runtime` when the toolkit is installed directly under `Assets/`).
 3. Click **Verify Keys (Round-Trip Test)** in the Inspector to confirm the key pair passes an authenticated AES + HMAC-SHA256 round-trip probe.
 4. During runtime startup, initialize `EncryptionUtility` with `ProductionKeyStore.GetDecryptedKey()` and `ProductionKeyStore.GetDecryptedIv()` before calling `EncryptedSaveStore` or `EncryptionUtility` encryption methods.
@@ -231,7 +231,7 @@ The package includes EditMode NUnit tests under `Tests/Editor/` runnable from **
 
 ## Troubleshooting and limitations
 
-- **Unencoded or legacy `EncryptionSettings` assets:** Run **Tools > Haru > Assets > Haru.SecureSave > Fix Unencoded Encryption Settings** to scan all `EncryptionSettings` assets in the project and re-encode any non-empty key or IV values that fail `KeyObfuscator.IsEncoded`.
+- **Unencoded or legacy `EncryptionSettings` assets:** Run **Tools > SecureSave > Fix Unencoded Encryption Settings** to scan all `EncryptionSettings` assets in the project and re-encode any non-empty key or IV values that fail `KeyObfuscator.IsEncoded`.
 - **`InvalidOperationException: EncryptionUtility is not initialized`:** `EncryptionUtility` clears static key buffers on every domain reload (`RuntimeInitializeLoadType.SubsystemRegistration`) and when `Reset()` is called. Always call `EncryptionUtility.Initialize(...)` during game startup before saving or loading.
 - **`ProductionKeyStore.cs` output path in UPM installs:** Because `Packages/` is read-only for UPM packages, `EncryptionSettingsEditor` writes `ProductionKeyStore.cs` to `Assets/Haru.SecureSave/Runtime` unless the toolkit itself is placed under `Assets/`.
 - **Client-side obfuscation is not cryptographic secrecy:** `KeyObfuscator` and `ProductionKeyStore` keep raw Base64 keys out of plain text and deter casual save editing, but any key embedded in a shipped client binary can be extracted through reverse engineering. Do not rely on client-side encryption for server-authoritative anti-cheat or sensitive secrets.

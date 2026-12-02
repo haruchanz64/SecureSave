@@ -5,7 +5,7 @@ namespace Haru.SecureSave.Encryption
     /// <summary>
     /// ScriptableObject asset that stores obfuscated AES key and IV values for editor setup and runtime initialization.
     /// </summary>
-    [CreateAssetMenu(fileName = "Encryption Settings", menuName = "Save Encryption Toolkit/Encryption Settings", order = 0)]
+    [CreateAssetMenu(fileName = "Encryption Settings", menuName = "SecureSave/Encryption Settings", order = 0)]
     public class EncryptionSettings : ScriptableObject
     {
         /// <summary>
