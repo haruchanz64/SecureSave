@@ -1,9 +1,9 @@
 using System;
 using System.IO;
-using Haru.SecureSave.Encryption;
-using Haru.SecureSave.Handlers;
+using SecureSave.Encryption;
+using SecureSave.Handlers;
 
-namespace Haru.SecureSave.Storage
+namespace SecureSave.Storage
 {
     /// <summary>
     /// High-level encrypted file store combining any <see cref="ISaveHandler"/> with <see cref="EncryptionUtility"/>,

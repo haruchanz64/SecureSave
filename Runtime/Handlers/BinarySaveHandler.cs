@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 
-namespace Haru.SecureSave.Handlers
+namespace SecureSave.Handlers
 {
     /// <summary>
     /// Legacy <see cref="ISaveHandler"/> implementation backed by <see cref="BinaryFormatter"/> and Base64 encoding.

@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
 
-namespace Haru.SecureSave.Encryption
+namespace SecureSave.Encryption
 {
     /// <summary>
     /// Static AES encryption utility supporting versioned Encrypt-then-MAC (AES-CBC + HMAC-SHA256) envelopes and legacy static-IV AES-CBC payloads.

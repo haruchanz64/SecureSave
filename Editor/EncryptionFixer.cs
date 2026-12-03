@@ -1,8 +1,8 @@
-using Haru.SecureSave.Encryption;
+using SecureSave.Encryption;
 using UnityEditor;
 using UnityEngine;
 
-namespace Haru.SecureSave.Editor
+namespace SecureSave.Editor
 {
     /// <summary>
     /// Editor utility that scans the project for <see cref="EncryptionSettings"/> assets and re-encodes any raw key or IV fields with <see cref="KeyObfuscator"/>.

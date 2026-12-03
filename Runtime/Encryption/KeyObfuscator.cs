@@ -2,7 +2,7 @@ using System;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Haru.SecureSave.Encryption
+namespace SecureSave.Encryption
 {
     /// <summary>
     /// Applies salted Base64 obfuscation (<c>salt::base64(value + salt)</c>) to avoid storing raw Base64 keys verbatim in assets or generated C# files.

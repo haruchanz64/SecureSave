@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Haru.SecureSave.Handlers
+namespace SecureSave.Handlers
 {
     /// <summary>
     /// Default <see cref="ISaveHandler"/> implementation backed by Unity's <see cref="JsonUtility"/>.

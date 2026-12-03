@@ -1,11 +1,11 @@
 {
-    "name": "Haru.SecureSave.Editor.Tests",
-    "rootNamespace": "Haru.SecureSave.Tests",
+    "name": "SecureSave.Editor.Tests",
+    "rootNamespace": "SecureSave.Tests",
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Haru.SecureSave",
-        "Haru.SecureSave.Editor"
+        "SecureSave",
+        "SecureSave.Editor"
     ],
     "includePlatforms": [
         "Editor"

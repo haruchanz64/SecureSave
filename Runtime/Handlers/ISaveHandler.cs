@@ -1,4 +1,4 @@
-namespace Haru.SecureSave.Handlers
+namespace SecureSave.Handlers
 {
     /// <summary>
     /// Contract for converting save payloads between strongly typed objects and strings before encryption or after decryption.

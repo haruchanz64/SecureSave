@@ -1,10 +1,10 @@
 using System;
 using System.IO;
-using Haru.SecureSave.Encryption;
+using SecureSave.Encryption;
 using UnityEditor;
 using UnityEngine;
 
-namespace Haru.SecureSave.Editor
+namespace SecureSave.Editor
 {
     /// <summary>
     /// Custom Inspector for <see cref="EncryptionSettings"/> providing key generation, <c>ProductionKeyStore.cs</c> emission, validation status, and authenticated round-trip verification.
@@ -14,7 +14,7 @@ namespace Haru.SecureSave.Editor
     {
         private GUIStyle _titleStyle;
         // Key for EditorPrefs to persist dialog state across recompiles
-        private const string ShowDialogPrefKey = "Haru.SecureSave.ShowKeyGenDialog";
+        private const string ShowDialogPrefKey = "SecureSave.ShowKeyGenDialog";
 
         /// <summary>
         /// Lazily initializes custom Inspector label styles.
@@ -127,9 +127,9 @@ namespace Haru.SecureSave.Editor
             if (!Directory.Exists(directory))
                 Directory.CreateDirectory(directory);
 
-            var classContent = $@"using Haru.SecureSave.Encryption;
+            var classContent = $@"using SecureSave.Encryption;
 
-namespace Haru.SecureSave.Runtime
+namespace SecureSave.Runtime
 {{
     public static class ProductionKeyStore
     {{

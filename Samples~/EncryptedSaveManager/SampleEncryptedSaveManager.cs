@@ -1,10 +1,10 @@
 using System;
 using System.IO;
-using Haru.SecureSave.Encryption;
-using Haru.SecureSave.Handlers;
+using SecureSave.Encryption;
+using SecureSave.Handlers;
 using UnityEngine;
 
-namespace Haru.SecureSave.Samples
+namespace SecureSave.Samples
 {
     /// <summary>
     /// Serializable sample payload persisted by <see cref="SampleEncryptedSaveManager"/>.

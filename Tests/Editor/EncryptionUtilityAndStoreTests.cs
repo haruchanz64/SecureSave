@@ -2,11 +2,11 @@ using System;
 using System.IO;
 using System.Security.Cryptography;
 using NUnit.Framework;
-using Haru.SecureSave.Encryption;
-using Haru.SecureSave.Handlers;
-using Haru.SecureSave.Storage;
+using SecureSave.Encryption;
+using SecureSave.Handlers;
+using SecureSave.Storage;
 
-namespace Haru.SecureSave.Tests
+namespace SecureSave.Tests
 {
     public sealed class EncryptionUtilityAndStoreTests
     {

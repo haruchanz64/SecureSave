@@ -1,12 +1,8 @@
 {
-    "name": "Haru.SecureSave.Editor",
-    "rootNamespace": "Haru.SecureSave.Editor",
-    "references": [
-        "Haru.SecureSave"
-    ],
-    "includePlatforms": [
-        "Editor"
-    ],
+    "name": "SecureSave",
+    "rootNamespace": "SecureSave",
+    "references": [],
+    "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
