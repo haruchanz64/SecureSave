@@ -1,4 +1,4 @@
-# SecureSave
+# unity-encrypted-save
 
 Encryption-ready save utilities for Unity that separate AES encryption, HMAC integrity checks, atomic file persistence, and backup recovery from your save schemas.
 
