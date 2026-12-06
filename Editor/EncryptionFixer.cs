@@ -12,7 +12,7 @@ namespace SecureSave.Editor
         /// <summary>
         /// Menu command that finds all <see cref="EncryptionSettings"/> assets in the project and obfuscates any non-empty key or IV values that fail <see cref="KeyObfuscator.IsEncoded"/>.
         /// </summary>
-        [MenuItem("Tools/SecureSave/Fix Unencoded Encryption Settings", false, 152)]
+        [MenuItem("Tools/Encrypted Save/Fix Unencoded Encryption Settings", false, 152)]
         public static void FixEncryptionAsset()
         {
             var guids = AssetDatabase.FindAssets("t:EncryptionSettings");
