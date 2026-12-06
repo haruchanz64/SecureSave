@@ -1,31 +1,36 @@
 {
-  "name": "com.haruchanz64.encrypted-save",
-  "version": "1.1.1",
-  "displayName": "SecureSave",
-  "description": "Unity save storage library providing authenticated AES-CBC + HMAC-SHA256 envelopes, atomic writes with .bak fallback recovery, obfuscated keys, and pluggable serializers.",
-  "unity": "6000.0",
-  "keywords": [
-    "save",
-    "encryption",
-    "aes",
-    "serialization",
-    "security",
-    "toolkit"
-  ],
-  "author": {
-    "name": "haruchanz64",
-    "url": "https://github.com/haruchanz64"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/haruchanz64/unity-encrypted-save.git"
-  },
-  "license": "MIT",
-  "samples": [
-    {
-      "displayName": "SecureSave",
-      "description": "Unity save storage library providing authenticated AES-CBC + HMAC-SHA256 envelopes, atomic writes with .bak fallback recovery, obfuscated keys, and pluggable serializers.",
-      "path": "Samples~/EncryptedSaveManager"
-    }
-  ]
+  "name":  "com.haruchanz64.encrypted-save",
+  "version":  "1.1.1",
+  "displayName":  "SecureSave",
+  "description":  "Unity save storage library providing authenticated AES-CBC + HMAC-SHA256 envelopes, atomic writes with .bak fallback recovery, obfuscated keys, and pluggable serializers.",
+  "unity":  "6000.0",
+  "keywords":  [
+          "save",
+          "encryption",
+          "aes",
+          "serialization",
+          "security",
+          "toolkit"
+        ],
+  "author":  {
+          "name":  "haruchanz64",
+          "url":  "https://github.com/haruchanz64"
+        },
+  "repository":  {
+            "type":  "git",
+            "url":  "https://github.com/haruchanz64/unity-encrypted-save.git"
+          },
+  "license":  "MIT",
+  "samples":  [
+          {
+            "displayName":  "Sample Scene",
+            "description":  "Ready-to-play SampleScene demonstrating AES+HMAC encrypted save/load/delete operations via an interactive Play Mode HUD.",
+            "path":  "Samples~/SampleScene"
+          },
+          {
+            "displayName":  "SecureSave",
+            "description":  "Unity save storage library providing authenticated AES-CBC + HMAC-SHA256 envelopes, atomic writes with .bak fallback recovery, obfuscated keys, and pluggable serializers.",
+            "path":  "Samples~/EncryptedSaveManager"
+          }
+        ]
 }
