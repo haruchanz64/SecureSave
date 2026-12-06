@@ -24,13 +24,8 @@
   "samples": [
           {
             "displayName": "Sample Scene",
-            "description": "Ready-to-play SampleScene demonstrating AES+HMAC encrypted save/load/delete operations via an interactive Play Mode HUD.",
+            "description": "Ready-to-play SampleScene with AES+HMAC save/load HUD plus bundled SampleEncryptedSaveManager script.",
             "path": "Samples~/SampleScene"
-          },
-          {
-            "displayName": "Encrypted Save Manager",
-            "description": "Example MonoBehaviour demonstrating AES+HMAC encrypted JSON persistence with EncryptionSettings.",
-            "path": "Samples~/EncryptedSaveManager"
           }
         ]
 }
