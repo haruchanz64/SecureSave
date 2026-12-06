@@ -1,5 +1,5 @@
 {
-  "name": "com.haruchanz64.encrypted-save",
+  "name": "com.haruchanz64.secure-save",
   "version": "1.1.1",
   "displayName": "SecureSave",
   "description": "Unity save storage library providing authenticated AES-CBC + HMAC-SHA256 envelopes, atomic writes with .bak fallback recovery, obfuscated keys, and pluggable serializers.",
@@ -18,7 +18,7 @@
        },
   "repository": {
            "type": "git",
-           "url": "https://github.com/haruchanz64/unity-encrypted-save.git"
+           "url": "https://github.com/haruchanz64/SecureSave.git"
          },
   "license": "MIT",
   "samples": [
