@@ -34,7 +34,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.securesave": "file:../Plugins/unity-encrypted-save"
+    "com.haruchanz64.encrypted-save": "file:../Plugins/unity-encrypted-save"
   }
 }
 ```

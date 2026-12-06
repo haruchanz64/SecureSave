@@ -1,5 +1,5 @@
 {
-  "name": "com.haruchanz64.securesave",
+  "name": "com.haruchanz64.encrypted-save",
   "version": "1.1.1",
   "displayName": "SecureSave",
   "description": "Unity save storage library providing authenticated AES-CBC + HMAC-SHA256 envelopes, atomic writes with .bak fallback recovery, obfuscated keys, and pluggable serializers.",
