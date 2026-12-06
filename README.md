@@ -24,7 +24,7 @@ Encryption-ready save utilities for Unity that separate AES encryption, HMAC int
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/SecureSave.git
+https://github.com/haruchanz64/unity-encrypted-save.git
 ```
 
 ### Local package
@@ -34,7 +34,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.securesave": "file:../Plugins/SecureSave"
+    "com.haruchanz64.securesave": "file:../Plugins/unity-encrypted-save"
   }
 }
 ```
