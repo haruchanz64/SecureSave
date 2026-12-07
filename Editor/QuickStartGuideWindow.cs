@@ -35,7 +35,6 @@ namespace SecureSave.Editor
             }
         }
 
-        [MenuItem("Tools/Encrypted Save/Quick Start Guide", false, 153)]
         public static void OpenWindow()
         {
             var window = GetWindow<QuickStartGuideWindow>(true, "Encrypted Save — Quick Start");
