@@ -23,9 +23,9 @@
   "license": "MIT",
   "samples": [
           {
-            "displayName": "Sample Scene",
+            "displayName": "Sample",
             "description": "Ready-to-play SampleScene with AES+HMAC save/load HUD plus bundled SampleEncryptedSaveManager script.",
-            "path": "Samples~/SampleScene"
+            "path": "Samples~/Sample"
           }
         ]
 }
